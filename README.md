@@ -1,4 +1,4 @@
-# Oi Connect
+# Monjauro Roxo Japones
 
 Experiência web responsiva para reflexão sobre hábitos quotidianos e organização de uma rotina de bem-estar.
 
