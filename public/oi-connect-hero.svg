@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#35106d"/><stop offset=".55" stop-color="#8424d2"/><stop offset="1" stop-color="#d34adf"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#f5a4ff" stop-opacity=".9"/><stop offset="1" stop-color="#8d1bd0"/></linearGradient><radialGradient id="glow"><stop stop-color="#f6b6ff" stop-opacity=".75"/><stop offset="1" stop-color="#f6b6ff" stop-opacity="0"/></radialGradient></defs>
+<rect width="900" height="1100" rx="48" fill="url(#bg)"/><circle cx="200" cy="220" r="280" fill="url(#glow)"/><circle cx="760" cy="830" r="300" fill="url(#glow)"/>
+<path d="M0 720 Q180 620 360 720 T900 700 V1100 H0Z" fill="#2b0b57" opacity=".55"/>
+<path d="M70 500 V285 H315 V500 M40 300 H345 L315 265 H70Z" fill="none" stroke="#17082f" stroke-width="24" stroke-linejoin="round"/>
+<path d="M110 520 Q190 430 280 520 M570 580 Q650 510 730 580" fill="none" stroke="#e8a0ff" stroke-width="12" opacity=".55"/>
+<g fill="#ffb6df"><circle cx="90" cy="120" r="14"/><circle cx="120" cy="155" r="10"/><circle cx="155" cy="110" r="13"/><circle cx="780" cy="160" r="15"/><circle cx="820" cy="205" r="10"/><circle cx="740" cy="220" r="12"/><circle cx="680" cy="90" r="9"/></g>
+<g transform="translate(420 370)"><path d="M35 80 H300 L270 500 Q165 560 65 500Z" fill="#fff" fill-opacity=".16" stroke="#fce6ff" stroke-width="12"/><path d="M48 180 H286 L265 475 Q165 520 76 475Z" fill="url(#glass)"/><ellipse cx="168" cy="180" rx="119" ry="24" fill="#edb0ff"/><path d="M110 155 Q130 110 160 145 T220 145" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g>
+<g fill="#a9e36b"><ellipse cx="175" cy="800" rx="48" ry="115" transform="rotate(-35 175 800)"/><ellipse cx="250" cy="845" rx="42" ry="95" transform="rotate(32 250 845)"/><ellipse cx="100" cy="910" rx="35" ry="80" transform="rotate(-50 100 910)"/></g>
+<g fill="#ff9ad9"><circle cx="390" cy="210" r="10"/><circle cx="420" cy="240" r="8"/><circle cx="455" cy="205" r="12"/><circle cx="510" cy="265" r="8"/></g>
+<text x="450" y="1010" fill="#fff" font-family="Arial,sans-serif" font-size="34" font-weight="700" text-anchor="middle" letter-spacing="5">OI CONNECT</text>
+</svg>
