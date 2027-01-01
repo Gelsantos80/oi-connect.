@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, Check, CheckCircle2, Clock3, Heart, Leaf, Sparkl
 
 const PRECO = '6.999 Kz';
 const CHECKOUT_URL = '';
+const VSL_1 = '2h9ejmb5g6';
+const VSL_2 = 's3sjiyzmfk';
 
 const questions = [
   {
@@ -86,7 +88,7 @@ function App() {
   const [selected, setSelected] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  const total = questions.length + 3;
+  const total = questions.length + 1;
   const progress = step < 0 ? 0 : Math.min(100, Math.round(((step + 1) / total) * 100));
   const current = questions[step - 1];
 
@@ -164,8 +166,8 @@ function App() {
           <div className="intro screen-enter">
             <div className="hero-icon"><Heart size={34} strokeWidth={1.8} /></div>
             <span className="eyebrow">UM NOVO COMEÇO, AO TEU RITMO</span>
-            <h1>Pequenos hábitos. Uma rotina com mais <em>equilíbrio.</em></h1>
-            <p className="lead">Responde a algumas perguntas sobre o teu dia e descobre ideias simples para cuidares melhor da tua rotina.</p>
+            <h1>Pequenos hábitos. Mais <em>equilíbrio</em> no teu dia a dia.</h1>
+            <p className="lead">Responde a algumas perguntas e descobre ideias simples para construíres uma rotina mais equilibrada, um dia de cada vez.</p>
             <div className="trust-row"><span><CheckCircle2 size={16} /> Simples e prático</span><span><CheckCircle2 size={16} /> Sem julgamentos</span></div>
             <button className="primary-btn" onClick={() => setStep(0)}>Começar <ArrowRight size={19} /></button>
             <p className="fine-print">Leva cerca de 1 minuto. As respostas ficam nesta experiência.</p>
@@ -174,6 +176,7 @@ function App() {
 
         {step === 0 && (
           <div className="question-screen screen-enter">
+            <img className="quiz-hero-image" src={`${import.meta.env.BASE_URL}oi-connect-hero.svg`} alt="Ilustração roxa inspirada num jardim japonês, com bebida de frutos e flores" />
             <span className="eyebrow">ANTES DE COMEÇARMOS</span>
             <h1>Como te podemos chamar?</h1>
             <p className="lead">Vamos usar o teu nome para tornar a experiência mais próxima.</p>
@@ -185,6 +188,7 @@ function App() {
 
         {step >= 1 && step <= questions.length && current && (
           <div className="question-screen screen-enter" key={current.id}>
+            {step === 1 && <img className="quiz-hero-image question-hero" src={`${import.meta.env.BASE_URL}oi-connect-hero.svg`} alt="Jardim japonês em tons roxos com bebida de frutos e flores" />}
             <span className="eyebrow">{current.eyebrow}</span>
             <h1>{step === 1 ? `${firstName}, ${current.title.charAt(0).toLowerCase() + current.title.slice(1)}` : current.title}</h1>
             {current.subtitle && <p className="lead">{current.subtitle}</p>}
@@ -213,11 +217,31 @@ function App() {
               {habits.map((tip, index) => <div className="tip-card" key={tip}><span>{String(index + 1).padStart(2, '0')}</span><p>{tip}</p></div>)}
             </div>
             <p className="disclaimer">Estas são sugestões gerais de bem-estar, não uma avaliação médica nem um plano de tratamento. Adapta os hábitos às tuas necessidades e procura orientação profissional quando necessário.</p>
-            <button className="primary-btn" onClick={() => setStep(questions.length + 2)}>Ver o guia <ArrowRight size={19} /></button>
+            <button className="primary-btn" onClick={() => setStep(questions.length + 2)}>Ver apresentação <ArrowRight size={19} /></button>
           </div>
         )}
 
         {step === questions.length + 2 && (
+          <div className="video-screen screen-enter">
+            <span className="eyebrow">OI CONNECT · APRESENTAÇÃO 1/2</span>
+            <h1>Pequenos hábitos, ao teu ritmo.</h1>
+            <p className="lead">Conhece a proposta e a abordagem do guia.</p>
+            <div className="wistia-frame"><iframe src={`https://fast.wistia.net/embed/iframe/${VSL_1}?seo=false&videoFoam=true`} title="Mini VSL 1" allow="autoplay; fullscreen" allowFullScreen /></div>
+            <button className="primary-btn" onClick={() => setStep(questions.length + 3)}>Continuar <ArrowRight size={19} /></button>
+          </div>
+        )}
+
+        {step === questions.length + 3 && (
+          <div className="video-screen screen-enter">
+            <span className="eyebrow">OI CONNECT · APRESENTAÇÃO 2/2</span>
+            <h1>Constrói uma rotina mais equilibrada.</h1>
+            <p className="lead">Vê a segunda parte da apresentação antes de conheceres o guia.</p>
+            <div className="wistia-frame"><iframe src={`https://fast.wistia.net/embed/iframe/${VSL_2}?seo=false&videoFoam=true`} title="Mini VSL 2" allow="autoplay; fullscreen" allowFullScreen /></div>
+            <button className="primary-btn" onClick={() => setStep(questions.length + 4)}>Conhecer o guia <ArrowRight size={19} /></button>
+          </div>
+        )}
+
+        {step === questions.length + 4 && (
           <div className="offer-screen screen-enter">
             <div className="offer-art"><div className="offer-circle"><Leaf size={42} /></div><span className="floating-leaf leaf-one">✦</span><span className="floating-leaf leaf-two">✧</span></div>
             <span className="eyebrow">OI CONNECT · GUIA DIGITAL</span>
@@ -234,7 +258,7 @@ function App() {
           </div>
         )}
 
-        {step === questions.length + 3 && <div />}
+
       </section>
 
       {step > 0 && step <= questions.length && (
